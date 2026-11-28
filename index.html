@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Shoebox Cinema turns a phone, a shoebox and a magnifying glass into a working projector. Build guide, 3D demonstration and privacy policy.">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Shoebox Cinema</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  /* Layout: a darkened screening room. One wide hero with the live 3D demo, then a single
+     reading column for the build guide, features, install details and privacy policy. */
+  :root{
+    --room:#100c0a;        /* page ground: a dark room */
+    --panel:#1b1512;       /* raised surfaces */
+    --line:#3a2e25;        /* hairlines */
+    --card:#c4935c;        /* cardboard */
+    --bulb:#ffb44d;        /* projector light, the single accent */
+    --ink:#f3e8da;         /* text */
+    --dim:#a8988a;         /* secondary text */
+    --warn:#ff9a7a;        /* safety notes */
+    --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+    --body:"IBM Plex Sans","Segoe UI",Roboto,system-ui,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+    color-scheme:dark;
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--room);color:var(--ink);font:16px/1.6 var(--body);
+    padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  a{color:var(--bulb)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--bulb);outline-offset:3px}
+  .wrap{max-width:1120px;margin:0 auto}
+  .col{max-width:720px}
+
+  header.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:18px;border-bottom:1px solid var(--line)}
+  .logo{font:800 22px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--ink)}
+  .logo b{color:var(--bulb)}
+  nav{display:flex;gap:18px;flex-wrap:wrap}
+  nav a{color:var(--dim);text-decoration:none;font-size:14px}
+  nav a:hover{color:var(--ink)}
+
+  .hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:40px;align-items:center;padding-block:48px 56px}
+  .eyebrow{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--bulb)}
+  h1{font:800 clamp(56px,9vw,104px)/.88 var(--display);letter-spacing:.01em;text-transform:uppercase;margin:14px 0 18px;text-wrap:balance}
+  h1 span{display:block;color:var(--bulb)}
+  .lede{font-size:19px;color:var(--ink);max-width:30ch}
+  .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--panel)}
+  .btn.primary{background:var(--bulb);color:#1b1206;border-color:var(--bulb)}
+  .note{margin-top:12px;font-size:13px;color:var(--dim)}
+  .btn.soon{border-style:dashed;color:var(--dim);cursor:default}
+
+  /* 3D demonstration */
+  .demo{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0a0807}
+  #stage{position:relative;width:100%;aspect-ratio:16/10;max-width:100%;cursor:grab;touch-action:pan-y}
+  #stage canvas{display:block;width:100%;height:100%}
+  #stage.grabbing{cursor:grabbing}
+  .cap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;padding:14px 16px;border-top:1px solid var(--line);background:var(--panel)}
+  .cap .num{font:800 34px/1 var(--display);color:var(--bulb);font-variant-numeric:tabular-nums;min-width:1.4ch}
+  .cap p{margin:0;font-size:15px}
+  .ctrl{display:flex;align-items:center;gap:8px;padding:10px 16px 14px;background:var(--panel);flex-wrap:wrap}
+  .ctrl button{border:1px solid var(--line);background:var(--room);color:var(--ink);border-radius:999px;padding:6px 12px;font:500 13px var(--body);cursor:pointer}
+  .ctrl button.on{background:var(--bulb);border-color:var(--bulb);color:#1b1206}
+  .ctrl .hint{margin-left:auto;font-size:12px;color:var(--dim)}
+  #fallback{padding:40px 20px;color:var(--dim);text-align:center}
+
+  section{padding-block:56px;border-top:1px solid var(--line)}
+  h2{font:800 clamp(34px,5vw,52px)/1 var(--display);text-transform:uppercase;letter-spacing:.02em;margin:10px 0 18px;text-wrap:balance}
+  h3{font:600 18px/1.3 var(--body);margin:0 0 6px}
+  p{margin:0 0 14px}
+  .dim{color:var(--dim)}
+
+  .optics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+  .frame{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--panel)}
+  .frame .lbl{font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+  .frame .pic{margin-top:12px;height:70px;border-radius:6px;background:#0a0807;display:flex;align-items:center;justify-content:center;
+    font:800 26px/1 var(--display);letter-spacing:.06em;color:var(--bulb)}
+  .frame .pic.rot{transform:rotate(180deg)}
+
+  .materials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;margin:18px 0 28px;padding:0;list-style:none}
+  .materials li{padding-left:22px;position:relative}
+  .materials li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:10px;border-radius:2px;background:var(--card)}
+  ol.steps{list-style:none;padding:0;margin:0;counter-reset:s;display:grid;gap:18px}
+  ol.steps li{counter-increment:s;display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px}
+  ol.steps li::before{content:counter(s,decimal-leading-zero);font:800 30px/1 var(--display);color:var(--bulb);font-variant-numeric:tabular-nums}
+  ol.steps p{margin:0}
+  .safety{margin-top:28px;border:1px solid var(--warn);border-radius:12px;padding:16px 18px}
+  .safety h3{color:var(--warn)}
+  .safety ul{margin:6px 0 0;padding-left:20px}
+
+  .features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px;margin-top:10px}
+  .features p{margin:0;color:var(--dim);font-size:15px}
+
+  .tablewrap{overflow-x:auto;margin-top:12px}
+  table{border-collapse:collapse;width:100%;font-size:15px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+  code{font:500 13px var(--mono);color:var(--ink)}
+
+  .policy h3{margin-top:22px}
+  footer{padding-block:30px;border-top:1px solid var(--line);color:var(--dim);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr;padding-block:32px 40px}
+    .features{grid-template-columns:1fr 1fr}
+    .optics{grid-template-columns:1fr}
+  }
+  @media (max-width:520px){
+    .features,.materials{grid-template-columns:1fr}
+    .ctrl .hint{margin-left:0;width:100%}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="nav">
+    <a class="logo" href="#top">Shoebox <b>Cinema</b></a>
+    <nav aria-label="Sections">
+      <a href="#demo">Demonstration</a><a href="#build">Build guide</a><a href="#features">Features</a><a href="#install">Install</a><a href="#privacy">Privacy</a>
+    </nav>
+  </header>
+
+  <div class="hero" id="top">
+    <div>
+      <div class="eyebrow">Android application · Version 1.0</div>
+      <h1>Shoebox <span>Cinema</span></h1>
+      <p class="lede">Turn a phone, a shoebox and a magnifying glass into a working projector.</p>
+      <div class="ctas">
+        <span class="btn soon" aria-disabled="true">Coming soon to Google Play</span>
+        <a class="btn primary" href="#build">Build the projector</a>
+      </div>
+      <p class="note">Shoebox Cinema is being prepared for Google Play. This page will link to the listing once it is published.</p>
+    </div>
+
+    <figure class="demo" id="demo" style="margin:0">
+      <div id="stage" aria-label="Animated 3D demonstration of assembling the shoebox projector"></div>
+      <div id="fallback" hidden>The 3D demonstration needs WebGL, which this browser does not provide. The build guide below covers the same steps.</div>
+      <figcaption class="cap"><span class="num" id="capNum">1</span><p id="capText">Open the shoebox.</p></figcaption>
+      <div class="ctrl">
+        <button id="playBtn" type="button" aria-pressed="true">Pause</button>
+        <span id="dots"></span>
+        <span class="hint">Drag to look around</span>
+      </div>
+    </figure>
+  </div>
+</div>
+
+<div class="wrap">
+  <section>
+    <div class="col">
+      <div class="eyebrow">How it works</div>
+      <h2>Why the phone shows the picture upside down</h2>
+      <p>A single magnifying glass projects an image rotated by 180°: upside down and reversed left to right. Shoebox Cinema rotates the picture by the same amount before it reaches the lens, so the two rotations cancel and the image on the wall appears the right way round, including text and subtitles.</p>
+    </div>
+    <div class="optics" aria-label="Orientation at each stage">
+      <div class="frame"><div class="lbl">On the phone</div><div class="pic rot">CINEMA</div></div>
+      <div class="frame"><div class="lbl">Through the lens</div><div class="pic dim" style="color:var(--dim)">rotated 180°</div></div>
+      <div class="frame"><div class="lbl">On the wall</div><div class="pic">CINEMA</div></div>
+    </div>
+  </section>
+
+  <section id="build">
+    <div class="col">
+      <div class="eyebrow">Build guide · About 45 minutes</div>
+      <h2>Build the shoebox projector</h2>
+      <h3>Materials</h3>
+    </div>
+    <ul class="materials col">
+      <li>A shoebox with a lid, about 30 cm long</li>
+      <li>A magnifying glass, 7–10 cm across, 3× or stronger</li>
+      <li>A craft knife or scissors</li>
+      <li>A pencil and ruler</li>
+      <li>Black paper or matt black paint</li>
+      <li>Strong tape</li>
+      <li>A small stand for the phone: a bulldog clip, putty or a block of foam</li>
+      <li>A white wall or a white sheet</li>
+    </ul>
+    <ol class="steps col">
+      <li><div><h3>Line the inside</h3><p class="dim">Cover the inside of the box and lid with black paper or matt black paint. This stops stray light from washing out the picture.</p></div></li>
+      <li><div><h3>Mark the lens</h3><p class="dim">Hold the lens against the centre of one short end of the box and trace around it.</p></div></li>
+      <li><div><h3>Cut the opening</h3><p class="dim">Cut along the line, slightly inside it, so the lens sits over the hole without falling through.</p></div></li>
+      <li><div><h3>Fix the lens</h3><p class="dim">Tape the lens over the hole from the outside, sealing the edges so no light escapes around it.</p></div></li>
+      <li><div><h3>Prepare the phone</h3><p class="dim">Open Shoebox Cinema, choose <strong>Magnifying lens (both)</strong> under Orientation, enable <strong>Maximum screen brightness</strong>, and start playback in projector mode.</p></div></li>
+      <li><div><h3>Place the phone</h3><p class="dim">Stand the phone upright inside the box with its screen facing the lens, starting near the far end.</p></div></li>
+      <li><div><h3>Darken the room</h3><p class="dim">Close the lid, switch off the lights and point the lens at the wall from 1–2 metres away.</p></div></li>
+      <li><div><h3>Focus</h3><p class="dim">Slide the phone slowly towards or away from the lens until the picture is sharp, then fix the stand in place. The test pattern in the app makes focusing easier.</p></div></li>
+    </ol>
+    <div class="safety col" role="note">
+      <h3>Safety</h3>
+      <ul>
+        <li>Ask an adult to help with the craft knife.</li>
+        <li>Never leave the magnifying glass in direct sunlight. It can focus sunlight onto the box and start a fire.</li>
+        <li>Leave the lid slightly open during long films and stop if the phone becomes hot.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="col"><div class="eyebrow">Features</div><h2>Made for the box</h2></div>
+    <div class="features">
+      <div><h3>Orientation correction</h3><p>Mirror and Flip, separately or combined, with a magnifying-lens preset and a preview before projecting.</p></div>
+      <div><h3>Picture controls</h3><p>Brightness, contrast, colour, warmth, dimming, zoom and position, each with its own reset.</p></div>
+      <div><h3>In-app player</h3><p>Play YouTube inside the app with full orientation and picture adjustment applied to the video.</p></div>
+      <div><h3>Streaming applications</h3><p>A floating Projector button rotates the display for other video applications.</p></div>
+      <div><h3>Playback</h3><p>Fullscreen mode, maximum brightness, volume boost up to 300%, sleep timer and a start countdown.</p></div>
+      <div><h3>Local video</h3><p>Project videos stored on the device, with SRT and VTT subtitles and a focusing test pattern.</p></div>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="col">
+      <div class="eyebrow">Install</div>
+      <h2>Requirements and permissions</h2>
+      <p>Shoebox Cinema runs on Android 7.0 (API level 24) or later. Install it from Google Play; updates are delivered automatically.</p>
+    </div>
+    <div class="tablewrap col">
+      <table>
+        <thead><tr><th>Permission</th><th>Used for</th></tr></thead>
+        <tbody>
+          <tr><td>Display over other apps</td><td>Shows the floating Projector button and rotates the display while another video application is open.</td></tr>
+          <tr><td>Notifications</td><td>Shows that projector mode is active, with controls to turn it off.</td></tr>
+          <tr><td>Foreground service</td><td>Keeps projector mode running while another application is in use.</td></tr>
+          <tr><td>Internet</td><td>Loads YouTube in the in-app player.</td></tr>
+        </tbody>
+      </table>
+      <p class="dim" style="margin-top:12px">The app does not request access to the camera, microphone, location or contacts.</p>
+    </div>
+  </section>
+
+  <section id="privacy" class="policy">
+    <div class="col">
+      <div class="eyebrow">Effective 28 November 2026</div>
+      <h2>Privacy policy</h2>
+      <p>This policy describes how the Shoebox Cinema Android application ("the app") handles information.</p>
+      <h3>Information collected</h3>
+      <p>The app does not collect, store, transmit or sell personal information. It contains no advertising and no analytics.</p>
+      <h3>Information stored on the device</h3>
+      <p>Settings such as orientation and picture adjustments are stored only on the device and are removed when the app is uninstalled. Videos and subtitle files selected by the user are opened locally and are not uploaded.</p>
+      <h3>Third-party services</h3>
+      <p>The in-app player loads YouTube, and the app can open other installed video applications. Those services are operated by third parties and their own privacy policies apply to any information they collect.</p>
+      <h3>Permissions</h3>
+      <p>Permissions are used only for the purposes listed in the Requirements and permissions section above.</p>
+      <h3>Children</h3>
+      <p>The app does not knowingly collect information from anyone, including children.</p>
+      <h3>Changes</h3>
+      <p>Updates to this policy will be published on this page with a new effective date.</p>
+      <h3>Contact</h3>
+      <p>Questions about this policy can be sent through the developer contact details on the Google Play listing.</p>
+    </div>
+  </section>
+
+  <footer><span>© 2026 Shoebox Cinema</span><span>Android 7.0 or later · Version 1.0</span></footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  const STEPS = [
+    "Open the shoebox.",
+    "Cut a hole the size of the lens in one end of the box.",
+    "At the other end, cut a small hole for the charging cable and a slot for the stand's handle.",
+    "Fix the magnifying glass over the lens hole.",
+    "Make a cardboard stand with a long handle. The handle passes out through the slot in the back.",
+    "Rest the phone on the stand, facing the lens, and plug in the charger through the back hole. In Shoebox Cinema, choose Magnifying lens and start projector mode.",
+    "Close the lid and darken the room.",
+    "Pull or push the handle to slide the phone until the picture is sharp. It appears the right way round on the wall."
+  ];
+  const DUR = 4.5, TOTAL = DUR * STEPS.length;
+  const stage = document.getElementById("stage");
+  const capNum = document.getElementById("capNum"), capText = document.getElementById("capText");
+  const playBtn = document.getElementById("playBtn"), dots = document.getElementById("dots");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let t = reduce ? TOTAL - 0.01 : 0, playing = !reduce, lastStep = -1;
+
+  STEPS.forEach((_, i) => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = String(i + 1);
+    b.setAttribute("aria-label", "Step " + (i + 1)); b.onclick = () => { t = i * DUR + 0.01; };
+    dots.appendChild(b);
+  });
+  function setPlaying(p){ playing = p; playBtn.textContent = p ? "Pause" : "Play"; playBtn.setAttribute("aria-pressed", String(p)); }
+  playBtn.onclick = () => setPlaying(!playing);
+  setPlaying(playing);
+
+  if (!window.THREE){ fail(); return; }
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({antialias: true}); } catch (e) { fail(); return; }
+  function fail(){ document.getElementById("fallback").hidden = false; stage.hidden = true; updateCaption(STEPS.length - 1); }
+
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setClearColor(0x0a0807);
+  stage.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.Fog(0x0a0807, 14, 30);
+  const camera = new THREE.PerspectiveCamera(38, 16 / 10, 0.1, 100);
+  const target = new THREE.Vector3(3.0, 0.2, 0);
+  let az = -0.95, el = 0.56, rad = 13.5;  // above and behind the box: inside the box, the handle, the cable and the wall picture are all visible
+
+  // textures: the same frame, upright for the wall and rotated 180 degrees for the phone
+  function frameTex(rotated, blur){
+    const c = document.createElement("canvas"); c.width = 640; c.height = 360; const g = c.getContext("2d");
+    if (blur) g.filter = "blur(9px)";
+    if (rotated){ g.translate(640, 360); g.rotate(Math.PI); }
+    g.fillStyle = "#15110e"; g.fillRect(0, 0, 640, 360);
+    g.strokeStyle = "#ffb44d"; g.lineWidth = 10; g.strokeRect(12, 12, 616, 336);
+    g.fillStyle = "#ffb44d"; g.font = "bold 34px sans-serif"; g.textAlign = "center"; g.fillText("▲ TOP", 320, 70);
+    g.fillStyle = "#f3e8da"; g.font = "bold 64px sans-serif"; g.fillText("SHOEBOX", 320, 175); g.fillText("CINEMA", 320, 245);
+    ["#fff","#ff0","#0ff","#0f0","#f0f","#f00","#00f"].forEach((col, i) => { g.fillStyle = col; g.fillRect(110 + i * 60, 285, 60, 30); });
+    const tx = new THREE.CanvasTexture(c); tx.anisotropy = 4; return tx;
+  }
+
+  // room
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({color: 0x1a1410, roughness: 1}));
+  floor.rotation.x = -Math.PI / 2; floor.position.y = -0.71; scene.add(floor);
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(8, 4.6), new THREE.MeshStandardMaterial({color: 0x3a322c, roughness: 1}));
+  wall.rotation.y = -Math.PI / 2; wall.position.set(8.2, 1.4, 0); scene.add(wall);
+
+  // the shoebox
+  const cardboard = new THREE.MeshStandardMaterial({color: 0xc4935c, roughness: .9, side: THREE.DoubleSide});
+  const inside = new THREE.MeshStandardMaterial({color: 0x161210, roughness: 1, side: THREE.DoubleSide});
+  const box = new THREE.Group(); scene.add(box);
+  const L = 3, H = 1.4, D = 1.8;
+  function plane(w, h, mat){ return new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); }
+  const bottom = plane(L, D, inside); bottom.rotation.x = -Math.PI / 2; bottom.position.y = -H / 2; box.add(bottom);
+  const back = plane(D, H, cardboard); back.rotation.y = Math.PI / 2; back.position.x = -L / 2; box.add(back);
+  // back wall with a charging hole and a slot for the stand's handle (shape x maps to world -z)
+  const bShape = new THREE.Shape(); bShape.moveTo(-D/2, -H/2); bShape.lineTo(D/2, -H/2); bShape.lineTo(D/2, H/2); bShape.lineTo(-D/2, H/2); bShape.lineTo(-D/2, -H/2);
+  const charge = new THREE.Path(); charge.absarc(0.45, -0.42, 0.11, 0, Math.PI * 2, true); bShape.holes.push(charge);
+  const slot = new THREE.Path(); slot.moveTo(-0.55, -0.69); slot.lineTo(-0.05, -0.69); slot.lineTo(-0.05, -0.57); slot.lineTo(-0.55, -0.57); slot.lineTo(-0.55, -0.69); bShape.holes.push(slot);
+  const backHoles = new THREE.Mesh(new THREE.ShapeGeometry(bShape, 24), cardboard);
+  backHoles.rotation.y = Math.PI / 2; backHoles.position.x = -L / 2; box.add(backHoles);
+  [-1, 1].forEach(s => { const w = plane(L, H, cardboard); w.position.z = s * D / 2; box.add(w); });
+  const frontSolid = plane(D, H, cardboard); frontSolid.rotation.y = Math.PI / 2; frontSolid.position.x = L / 2; box.add(frontSolid);
+  const shape = new THREE.Shape(); shape.moveTo(-D/2, -H/2); shape.lineTo(D/2, -H/2); shape.lineTo(D/2, H/2); shape.lineTo(-D/2, H/2); shape.lineTo(-D/2, -H/2);
+  const hole = new THREE.Path(); hole.absarc(0, 0, 0.42, 0, Math.PI * 2, true); shape.holes.push(hole);
+  const frontHole = new THREE.Mesh(new THREE.ShapeGeometry(shape, 32), cardboard); frontHole.rotation.y = Math.PI / 2; frontHole.position.x = L / 2; box.add(frontHole);
+  // lid hinged along the long (fat) side at the back, so it opens sideways like a real shoebox
+  const lidPivot = new THREE.Group(); lidPivot.position.set(0, H / 2, -D / 2); box.add(lidPivot);
+  const lid = plane(L, D, cardboard); lid.rotation.x = -Math.PI / 2; lid.position.z = D / 2; lidPivot.add(lid);
+
+  // lens
+  const lens = new THREE.Group(); scene.add(lens);
+  const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.46, 0.05, 40), new THREE.MeshStandardMaterial({color: 0x9fd8ff, transparent: true, opacity: .45, roughness: .05, metalness: .1}));
+  glass.rotation.z = Math.PI / 2; lens.add(glass);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(0.47, 0.035, 10, 40), new THREE.MeshStandardMaterial({color: 0x2b2b2b, metalness: .6, roughness: .4}));
+  rim.rotation.y = Math.PI / 2; lens.add(rim);
+  const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.7, 12), new THREE.MeshStandardMaterial({color: 0x2b2b2b}));
+  handle.position.y = 0.82; lens.add(handle);   // handle points up
+
+  // cardboard stand: a base the phone rests on, a backrest, and a long handle out through the back slot
+  const stand = new THREE.Group(); scene.add(stand);
+  const standCard = new THREE.MeshStandardMaterial({color: 0xb07e4a, roughness: .95});
+  const base = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.04, 1.3), standCard); base.position.set(0, -0.66, 0); stand.add(base);
+  const rest = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.55, 1.3), standCard); rest.position.set(-0.3, -0.38, 0); stand.add(rest);
+  const arm = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.04, 0.22), standCard); arm.position.set(-1.35, -0.64, 0.3); stand.add(arm);
+  const grip = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.22, 0.34), standCard); grip.position.set(-2.3, -0.56, 0.3); stand.add(grip);
+
+  // phone (screen faces the lens, showing the picture rotated 180 degrees)
+  const phone = new THREE.Group(); scene.add(phone);
+  phone.add(new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.78, 1.42), new THREE.MeshStandardMaterial({color: 0x1d1d1f, roughness: .5})));
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(1.34, 0.7), new THREE.MeshBasicMaterial({map: frameTex(true, false)}));
+  screen.rotation.y = Math.PI / 2; screen.position.x = 0.032; phone.add(screen);
+
+  // charging cable: from the phone's port, out through the back hole, to the floor
+  const cableMat = new THREE.MeshStandardMaterial({color: 0xe8e2da, roughness: .6});
+  let cable = null;
+  function drawCable(px, py, show){
+    if (cable){ scene.remove(cable); cable.geometry.dispose(); cable = null; }
+    if (!show) return;
+    const pts = [new THREE.Vector3(px, py, -0.72), new THREE.Vector3(px - 0.15, py - 0.1, -0.85), new THREE.Vector3(-1.2, -0.45, -0.55),
+                 new THREE.Vector3(-1.5, -0.42, -0.45), new THREE.Vector3(-2.0, -0.5, -0.5), new THREE.Vector3(-2.6, -0.69, -0.9)];
+    cable = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 48, 0.025, 6, false), cableMat);
+    scene.add(cable);
+  }
+
+  // light beam and the picture on the wall
+  const beamMat = new THREE.MeshBasicMaterial({color: 0xffd59a, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide});
+  const beam = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 0.42, 6.6, 40, 1, true), beamMat);
+  beam.rotation.z = -Math.PI / 2; beam.position.set(L / 2 + 3.3, 0.6 * 0, 0); scene.add(beam);
+  const picBlur = new THREE.Mesh(new THREE.PlaneGeometry(3.8, 2.14), new THREE.MeshBasicMaterial({map: frameTex(false, true), transparent: true, opacity: 0}));
+  const picSharp = new THREE.Mesh(new THREE.PlaneGeometry(3.8, 2.14), new THREE.MeshBasicMaterial({map: frameTex(false, false), transparent: true, opacity: 0}));
+  [picBlur, picSharp].forEach((m, i) => { m.rotation.y = -Math.PI / 2; m.position.set(8.18 - i * 0.005, 1.2, 0); scene.add(m); });
+
+  const amb = new THREE.AmbientLight(0xffffff, .55); scene.add(amb);
+  const sun = new THREE.DirectionalLight(0xffe2c0, .9); sun.position.set(4, 7, 6); scene.add(sun);
+  const glow = new THREE.PointLight(0xffb44d, 0, 9); glow.position.set(7.6, 1.2, 0); scene.add(glow);
+
+  const ease = p => p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+  const lerp = (a, b, p) => a + (b - a) * p;
+
+  function updateCaption(s){
+    if (s === lastStep) return; lastStep = s;
+    capNum.textContent = String(s + 1); capText.textContent = STEPS[s];
+    [...dots.children].forEach((b, i) => b.classList.toggle("on", i === s));
+  }
+
+  function pose(time){
+    const s = Math.min(STEPS.length - 1, Math.floor(time / DUR)), p = ease((time % DUR) / DUR);
+    updateCaption(s);
+    // 0 open box, 1 lens hole, 2 back holes, 3 lens, 4 stand, 5 phone + charger, 6 close, 7 focus
+    lidPivot.rotation.x = -(s === 0 ? lerp(0, 1.95, p) : s < 6 ? 1.95 : s === 6 ? lerp(1.95, 0, p) : 0);
+    const front = s > 1 || (s === 1 && p > .35); frontHole.visible = front; frontSolid.visible = !front;
+    const rear = s > 2 || (s === 2 && p > .35); backHoles.visible = rear; back.visible = !rear;
+    lens.position.set(L / 2 + 0.03, s < 3 ? 2.8 : s === 3 ? lerp(2.8, 0, p) : 0, 0);
+    lens.visible = s > 3 || (s === 3 && p > .05);
+    const slide = s < 7 ? -0.35 : lerp(-0.35, 0.05, p);              // the handle moves the stand along the box
+    stand.position.set(slide, s < 4 ? 3 : s === 4 ? lerp(3, 0, p) : 0, 0);
+    stand.visible = s >= 4;
+    const phoneX = -0.55 + slide + 0.35, phoneY = s < 5 ? 3 : s === 5 ? lerp(3, -0.25, Math.min(1, p * 1.6)) : -0.25;
+    phone.position.set(phoneX - 0.35, phoneY, 0); phone.visible = s >= 5;
+    drawCable(phoneX - 0.35, phoneY, s > 5 || (s === 5 && p > .7));
+    const k = s < 6 ? 1 : s === 6 ? lerp(1, .16, p) : .16;
+    amb.intensity = .55 * k + .04; sun.intensity = .9 * k;
+    const show = s < 6 ? 0 : s === 6 ? p * .4 : lerp(.4, 1, p);
+    const focus = s < 7 ? 0 : p;
+    beamMat.opacity = show * .13;
+    picBlur.material.opacity = show * (1 - focus); picSharp.material.opacity = show * focus;
+    glow.intensity = show * 1.2;
+  }
+
+  function resize(){
+    const w = stage.clientWidth, h = stage.clientHeight || w * 10 / 16;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(stage); resize();
+
+  // drag to look around
+  let drag = null;
+  stage.addEventListener("pointerdown", e => { drag = {x: e.clientX, y: e.clientY, az, el}; stage.classList.add("grabbing"); stage.setPointerCapture(e.pointerId); });
+  stage.addEventListener("pointermove", e => { if (!drag) return;
+    az = drag.az - (e.clientX - drag.x) * 0.008; el = Math.max(0.08, Math.min(1.2, drag.el + (e.clientY - drag.y) * 0.006)); });
+  const endDrag = () => { drag = null; stage.classList.remove("grabbing"); };
+  stage.addEventListener("pointerup", endDrag); stage.addEventListener("pointercancel", endDrag);
+
+  let prev = performance.now();
+  function frame(now){
+    const dt = Math.min(0.05, (now - prev) / 1000); prev = now;
+    if (playing){ t += dt; if (t >= TOTAL) t = 0; }
+    pose(t);
+    camera.position.set(target.x + rad * Math.cos(el) * Math.sin(az), target.y + rad * Math.sin(el), target.z + rad * Math.cos(el) * Math.cos(az));
+    camera.lookAt(target);
+    renderer.render(scene, camera);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+
+</body>
+</html>
